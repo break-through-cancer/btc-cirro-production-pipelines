@@ -1,0 +1,73 @@
+{
+  "id": "btc-production-absolute-preprocess",
+  "childProcessIds": [
+    "btc-production-absolute-phase-i"
+  ],
+  "parentProcessIds": [
+    "btc-production-iconicc-nf",
+    "custom_dataset"
+  ],
+  "name": "ABSOLUTE v1.5 Preprocess",
+  "desc": "Converts a MAF and ICONICC segment and read-count files into ABSOLUTE v1.5 inputs",
+  "dataType": "ABSOLUTE v1.5 Preprocess",
+  "executor": "NEXTFLOW",
+  "pipelineTypeOverride": "Community",
+  "category": "DNA Sequencing",
+  "documentationUrl": "https://github.com/break-through-cancer/btc-ABSOLUTE/blob/58c1902c8306f6eaf576f9d7c7a0ff7d8ceb3c88/README.md",
+  "code": {
+    "repository": "GITHUBPUBLIC",
+    "script": "main.nf",
+    "uri": "break-through-cancer/btc-ABSOLUTE",
+    "version": "58c1902c8306f6eaf576f9d7c7a0ff7d8ceb3c88"
+  },
+  "allowMultipleSources": true,
+  "usesSampleSheet": false,
+  "executionModes": [
+    "STANDARD"
+  ],
+  "computeDefaults": [
+    {
+      "executor": "NEXTFLOW",
+      "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+      "name": "Default"
+    }
+  ],
+  "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+  "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+  "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json",
+  "fileMappingRules": [
+    {
+      "description": "ABSOLUTE segment input",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "preprocess/sampleName.capseg.txt",
+          "description": "Segment file",
+          "sampleMatchingPattern": "preprocess/(?P<sampleName>[\\S ]+?)\\.capseg\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ABSOLUTE SNV input",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "preprocess/sampleName.snp",
+          "description": "SNV file",
+          "sampleMatchingPattern": "preprocess/(?P<sampleName>[\\S ]+?)\\.snp$"
+        }
+      ]
+    },
+    {
+      "description": "ABSOLUTE indel input",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "preprocess/sampleName.indel",
+          "description": "Indel file",
+          "sampleMatchingPattern": "preprocess/(?P<sampleName>[\\S ]+?)\\.indel$"
+        }
+      ]
+    }
+  ]
+}

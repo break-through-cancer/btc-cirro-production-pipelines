@@ -1,0 +1,118 @@
+{
+  "id": "btc-production-parabricks-align",
+  "childProcessIds": [
+    "btc-production-parabricks-applybqsr-quantize",
+    "btc-production-iconicc-nf",
+    "process-nf-core-sarek-call-variants-3-2"
+  ],
+  "parentProcessIds": [
+    "paired_dnaseq"
+  ],
+  "name": "Parabricks FQ2BAM and BQSR",
+  "desc": "GPU alignment, duplicate marking, and optional base quality score recalibration and quantization of FASTQ samples with NVIDIA Parabricks",
+  "dataType": "Parabricks FQ2BAM and BQSR",
+  "executor": "NEXTFLOW",
+  "pipelineTypeOverride": "Community",
+  "category": "DNA Sequencing",
+  "documentationUrl": "https://github.com/break-through-cancer/parabricks-fq2bam-bqsr/blob/81dbf83a6c0cb1f2aff833501489e398a6243e91/README.md",
+  "code": {
+    "repository": "GITHUBPUBLIC",
+    "script": "main.nf",
+    "uri": "break-through-cancer/parabricks-fq2bam-bqsr",
+    "version": "81dbf83a6c0cb1f2aff833501489e398a6243e91",
+    "executorVersion": "26.04.6"
+  },
+  "allowMultipleSources": true,
+  "usesSampleSheet": false,
+  "executionModes": [
+    "STANDARD"
+  ],
+  "computeDefaults": [
+    {
+      "executor": "NEXTFLOW",
+      "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+      "name": "Default"
+    }
+  ],
+  "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+  "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+  "preProcessScript": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/preprocess.py",
+  "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json",
+  "fileMappingRules": [
+    {
+      "description": "Duplicate-marked alignment",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "preprocessing/markduplicates/sampleName/sampleName.md.bam",
+          "description": "Duplicate-marked BAM",
+          "sampleMatchingPattern": "preprocessing/markduplicates/[^/]+/(?P<sampleName>[\\S ]+?)\\.md\\.bam$"
+        },
+        {
+          "exampleName": "preprocessing/markduplicates/sampleName/sampleName.md.cram",
+          "description": "Duplicate-marked CRAM",
+          "sampleMatchingPattern": "preprocessing/markduplicates/[^/]+/(?P<sampleName>[\\S ]+?)\\.md\\.cram$"
+        }
+      ]
+    },
+    {
+      "description": "Duplicate-marked alignment index",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "preprocessing/markduplicates/sampleName/sampleName.md.bam.bai",
+          "description": "BAM index",
+          "sampleMatchingPattern": "preprocessing/markduplicates/[^/]+/(?P<sampleName>[\\S ]+?)\\.md\\.bam\\.bai$"
+        },
+        {
+          "exampleName": "preprocessing/markduplicates/sampleName/sampleName.md.cram.crai",
+          "description": "CRAM index",
+          "sampleMatchingPattern": "preprocessing/markduplicates/[^/]+/(?P<sampleName>[\\S ]+?)\\.md\\.cram\\.crai$"
+        }
+      ]
+    },
+    {
+      "description": "BQSR recalibration table",
+      "min": 0,
+      "fileNamePatterns": [
+        {
+          "exampleName": "preprocessing/recal_table/sampleName/sampleName.table",
+          "description": "BQSR recalibration table",
+          "sampleMatchingPattern": "preprocessing/recal_table/[^/]+/(?P<sampleName>[\\S ]+?)\\.table$"
+        }
+      ]
+    },
+    {
+      "description": "Recalibrated alignment",
+      "min": 0,
+      "fileNamePatterns": [
+        {
+          "exampleName": "preprocessing/recalibrated/sampleName/sampleName.recal.bam",
+          "description": "Recalibrated BAM",
+          "sampleMatchingPattern": "preprocessing/recalibrated/[^/]+/(?P<sampleName>[\\S ]+?)\\.recal\\.bam$"
+        },
+        {
+          "exampleName": "preprocessing/recalibrated/sampleName/sampleName.recal.cram",
+          "description": "Recalibrated CRAM",
+          "sampleMatchingPattern": "preprocessing/recalibrated/[^/]+/(?P<sampleName>[\\S ]+?)\\.recal\\.cram$"
+        }
+      ]
+    },
+    {
+      "description": "Recalibrated alignment index",
+      "min": 0,
+      "fileNamePatterns": [
+        {
+          "exampleName": "preprocessing/recalibrated/sampleName/sampleName.recal.bam.bai",
+          "description": "BAM index",
+          "sampleMatchingPattern": "preprocessing/recalibrated/[^/]+/(?P<sampleName>[\\S ]+?)\\.recal\\.bam\\.bai$"
+        },
+        {
+          "exampleName": "preprocessing/recalibrated/sampleName/sampleName.recal.cram.crai",
+          "description": "CRAM index",
+          "sampleMatchingPattern": "preprocessing/recalibrated/[^/]+/(?P<sampleName>[\\S ]+?)\\.recal\\.cram\\.crai$"
+        }
+      ]
+    }
+  ]
+}

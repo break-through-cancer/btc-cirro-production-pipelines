@@ -1,0 +1,83 @@
+{
+  "id": "btc-production-absolute-phase-ii",
+  "childProcessIds": [],
+  "parentProcessIds": [
+    "btc-production-absolute-phase-i",
+    "btc-production-absolute-preprocess",
+    "custom_dataset"
+  ],
+  "name": "ABSOLUTE v1.5 Phase II",
+  "desc": "Force calls mutations for each sample at a selected purity and ploidy with ABSOLUTE v1.5",
+  "dataType": "ABSOLUTE v1.5 Phase II",
+  "executor": "NEXTFLOW",
+  "pipelineTypeOverride": "Community",
+  "category": "DNA Sequencing",
+  "documentationUrl": "https://github.com/break-through-cancer/btc-ABSOLUTE/blob/58c1902c8306f6eaf576f9d7c7a0ff7d8ceb3c88/README.md",
+  "code": {
+    "repository": "GITHUBPUBLIC",
+    "script": "main.nf",
+    "uri": "break-through-cancer/btc-ABSOLUTE",
+    "version": "58c1902c8306f6eaf576f9d7c7a0ff7d8ceb3c88"
+  },
+  "allowMultipleSources": true,
+  "usesSampleSheet": false,
+  "executionModes": [
+    "STANDARD"
+  ],
+  "computeDefaults": [
+    {
+      "executor": "NEXTFLOW",
+      "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+      "name": "Default"
+    }
+  ],
+  "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+  "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+  "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json",
+  "fileMappingRules": [
+    {
+      "description": "ABSOLUTE force-called mutations RData",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "absolute/sampleName/samples/sampleName.ABSOLUTE.force_called.called.RData",
+          "description": "Force-called RData",
+          "sampleMatchingPattern": "absolute/[^/]+/samples/(?P<sampleName>[\\S ]+?)\\.ABSOLUTE\\.force_called\\.called\\.RData$"
+        }
+      ]
+    },
+    {
+      "description": "ABSOLUTE segment and MAF table",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "absolute/sampleName/SEG_MAF/sampleName_ABS_MAF.txt",
+          "description": "Annotated MAF",
+          "sampleMatchingPattern": "absolute/[^/]+/SEG_MAF/(?P<sampleName>[\\S ]+?)_ABS_MAF\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ABSOLUTE purity and ploidy",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "absolute/sampleName/sampleName.PP-calls_tab.txt",
+          "description": "Solution table",
+          "sampleMatchingPattern": "absolute/[^/]+/(?P<sampleName>[\\S ]+?)\\.PP-calls_tab\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ABSOLUTE plots",
+      "min": 0,
+      "fileNamePatterns": [
+        {
+          "exampleName": "absolute/sampleName/sampleName.ABSOLUTE_plot.pdf",
+          "description": "Solution plot",
+          "sampleMatchingPattern": "absolute/[^/]+/(?P<sampleName>[\\S ]+?)\\.ABSOLUTE_plot\\.pdf$"
+        }
+      ]
+    }
+  ]
+}
