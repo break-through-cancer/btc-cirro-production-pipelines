@@ -1,0 +1,136 @@
+{
+  "id": "btc-production-iconicc-nf",
+  "childProcessIds": [
+    "btc-production-absolute-preprocess"
+  ],
+  "parentProcessIds": [
+    "ingest_aligned_bam",
+    "process-nf-core-sarek-align-3-2",
+    "btc-production-parabricks-align",
+    "btc-production-parabricks-applybqsr-quantize"
+  ],
+  "name": "ICONICC-NF",
+  "desc": "Allelic copy number calling for tumor-normal pairs from aligned CRAM or BAM files, with Parabricks HaplotypeCaller and joint genotyping",
+  "dataType": "ICONICC-NF",
+  "executor": "NEXTFLOW",
+  "pipelineTypeOverride": "Community",
+  "category": "DNA Sequencing",
+  "documentationUrl": "https://github.com/break-through-cancer/ICONICC-NF/blob/ee92af3e84e5e027c6ed9a859e4c1da4bc323962/README.md",
+  "code": {
+    "repository": "GITHUBPUBLIC",
+    "script": "main.nf",
+    "uri": "break-through-cancer/ICONICC-NF",
+    "version": "ee92af3e84e5e027c6ed9a859e4c1da4bc323962",
+    "executorVersion": "26.04.6"
+  },
+  "allowMultipleSources": true,
+  "usesSampleSheet": false,
+  "executionModes": [
+    "STANDARD"
+  ],
+  "computeDefaults": [
+    {
+      "executor": "NEXTFLOW",
+      "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+      "name": "Default"
+    }
+  ],
+  "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+  "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+  "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json",
+  "fileMappingRules": [
+    {
+      "description": "ICONICC segment file",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "segment/tumor_vs_normal_1.seg.txt",
+          "description": "Copy number segments",
+          "sampleMatchingPattern": "segment/(?P<sampleName>[\\S ]+?)\\.seg\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ICONICC processed read counts",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "segment/tumor_vs_normal_1_processed_counts.txt",
+          "description": "Processed read counts",
+          "sampleMatchingPattern": "segment/(?P<sampleName>[\\S ]+?)_processed_counts\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ICONICC segment counts",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "segment/tumor_vs_normal_1_segment_cts.txt",
+          "description": "Segment counts",
+          "sampleMatchingPattern": "segment/(?P<sampleName>[\\S ]+?)_segment_cts\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ICONICC allelic counts",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "ac_calc/tumor_vs_normal_1_allelic_counts.txt",
+          "description": "Allelic counts",
+          "sampleMatchingPattern": "ac_calc/(?P<sampleName>[\\S ]+?)_allelic_counts\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ICONICC read depth",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "ac_calc/tumor_vs_normal_1_read_depth.txt",
+          "description": "Read depth",
+          "sampleMatchingPattern": "ac_calc/(?P<sampleName>[\\S ]+?)_read_depth\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ICONICC segment plots",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "ac_calc/tumor_vs_normal_1_plots.pdf",
+          "description": "Segment plots",
+          "sampleMatchingPattern": "ac_calc/(?P<sampleName>[\\S ]+?)_plots\\.pdf$"
+        }
+      ]
+    },
+    {
+      "description": "Joint-genotyped VQSR-filtered VCF",
+      "min": 0,
+      "fileNamePatterns": [
+        {
+          "exampleName": "joint_genotyped_vcf/pairName.recalibrated.vcf.gz",
+          "description": "Joint-genotyped VCF",
+          "sampleMatchingPattern": "joint_genotyped_vcf/(?P<sampleName>[\\S ]+?)\\.recalibrated\\.vcf\\.gz$"
+        },
+        {
+          "exampleName": "joint_genotyped_vcf/pairName.recalibrated.vcf.gz.tbi",
+          "description": "Joint-genotyped VCF index",
+          "sampleMatchingPattern": "joint_genotyped_vcf/(?P<sampleName>[\\S ]+?)\\.recalibrated\\.vcf\\.gz\\.tbi$"
+        }
+      ]
+    },
+    {
+      "description": "Germline GVCF",
+      "min": 0,
+      "fileNamePatterns": [
+        {
+          "exampleName": "haplotypecaller/sampleName.g.vcf.gz",
+          "description": "Per-sample germline GVCF",
+          "sampleMatchingPattern": "haplotypecaller/(?P<sampleName>[\\S ]+?)\\.g\\.vcf\\.gz$"
+        }
+      ]
+    }
+  ]
+}

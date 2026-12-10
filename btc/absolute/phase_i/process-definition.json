@@ -1,0 +1,89 @@
+{
+  "id": "btc-production-absolute-phase-i",
+  "childProcessIds": [
+    "btc-production-absolute-phase-ii"
+  ],
+  "parentProcessIds": [
+    "btc-production-absolute-preprocess",
+    "custom_dataset"
+  ],
+  "name": "ABSOLUTE v1.5 Phase I",
+  "desc": "Generates all candidate purity and ploidy solutions for each sample with ABSOLUTE v1.5",
+  "dataType": "ABSOLUTE v1.5 Phase I",
+  "executor": "NEXTFLOW",
+  "pipelineTypeOverride": "Community",
+  "category": "DNA Sequencing",
+  "documentationUrl": "https://github.com/break-through-cancer/btc-ABSOLUTE/blob/58c1902c8306f6eaf576f9d7c7a0ff7d8ceb3c88/README.md",
+  "code": {
+    "repository": "GITHUBPUBLIC",
+    "script": "main.nf",
+    "uri": "break-through-cancer/btc-ABSOLUTE",
+    "version": "58c1902c8306f6eaf576f9d7c7a0ff7d8ceb3c88"
+  },
+  "allowMultipleSources": true,
+  "usesSampleSheet": false,
+  "executionModes": [
+    "STANDARD"
+  ],
+  "computeDefaults": [
+    {
+      "executor": "NEXTFLOW",
+      "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+      "name": "Default"
+    }
+  ],
+  "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+  "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+  "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json",
+  "fileMappingRules": [
+    {
+      "description": "ABSOLUTE purity and ploidy modes RData",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "absolute/sampleName/sampleName.PP-modes.data.RData",
+          "description": "Phase I RData, input to Phase II",
+          "sampleMatchingPattern": "absolute/[^/]+/(?P<sampleName>[\\S ]+?)\\.PP-modes\\.data\\.RData$"
+        }
+      ]
+    },
+    {
+      "description": "ABSOLUTE candidate solutions",
+      "min": 1,
+      "fileNamePatterns": [
+        {
+          "exampleName": "absolute/sampleName/sampleName.PP-calls_tab.txt",
+          "description": "Candidate solution table",
+          "sampleMatchingPattern": "absolute/[^/]+/(?P<sampleName>[\\S ]+?)\\.PP-calls_tab\\.txt$"
+        }
+      ]
+    },
+    {
+      "description": "ABSOLUTE plots",
+      "min": 0,
+      "fileNamePatterns": [
+        {
+          "exampleName": "absolute/sampleName/sampleName.ABSOLUTE_plot.pdf",
+          "description": "Solution plot",
+          "sampleMatchingPattern": "absolute/[^/]+/(?P<sampleName>[\\S ]+?)\\.ABSOLUTE_plot\\.pdf$"
+        },
+        {
+          "exampleName": "absolute/sampleName/sampleName.PP-modes.plots.pdf",
+          "description": "Modes plot",
+          "sampleMatchingPattern": "absolute/[^/]+/(?P<sampleName>[\\S ]+?)\\.PP-modes\\.plots\\.pdf$"
+        }
+      ]
+    },
+    {
+      "description": "ABSOLUTE result objects",
+      "min": 0,
+      "fileNamePatterns": [
+        {
+          "exampleName": "absolute/sampleName/sampleName.ABSOLUTE.RData",
+          "description": "Result RData",
+          "sampleMatchingPattern": "absolute/[^/]+/(?P<sampleName>[\\S ]+?)\\.ABSOLUTE\\.RData$"
+        }
+      ]
+    }
+  ]
+}

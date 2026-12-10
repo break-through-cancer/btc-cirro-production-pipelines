@@ -1,0 +1,6 @@
+{
+    "phase": "2",
+    "outdir": "$.dataset.dataPath",
+    "ssnv_skew": "$.dataset.params.ssnv_skew",
+    "samplesheet": "$.structuredInputs.samplesheet.path"
+}

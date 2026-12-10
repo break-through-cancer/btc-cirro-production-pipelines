@@ -1,0 +1,5 @@
+{
+    "phase": "preprocess",
+    "outdir": "$.dataset.dataPath",
+    "samplesheet": "$.structuredInputs.samplesheet.path"
+}
